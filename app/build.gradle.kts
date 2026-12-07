@@ -10,31 +10,35 @@ plugins {
 
 val keystorePropertiesFile: File = rootProject.file("keystore.properties")
 val keystoreProperties = Properties().apply {
-    load(FileInputStream(keystorePropertiesFile))
+    if (keystorePropertiesFile.exists()) {
+        load(FileInputStream(keystorePropertiesFile))
+    }
 }
 
 val majorVersion = 4
 val minorVersion = 2
-val patchVersion = 7
+val patchVersion = 8
 val buildVersion = 0
+val ciBuildNumber = (project.findProperty("CI_BUILD_NUMBER")?.toString()
+    ?: System.getenv("GITHUB_RUN_NUMBER"))?.toIntOrNull() ?: 0
 val version = "${majorVersion}.${minorVersion}.${patchVersion}"
 
 android {
     signingConfigs {
         create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = file(keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
+            keyAlias = (keystoreProperties["keyAlias"] as String?) ?: "dummy"
+            keyPassword = (keystoreProperties["keyPassword"] as String?) ?: "dummy"
+            storeFile = file((keystoreProperties["storeFile"] as String?) ?: "dummy.jks")
+            storePassword = (keystoreProperties["storePassword"] as String?) ?: "dummy"
         }
     }
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.antaiwithsin.app"
-        // Format: MmPPbb
+        applicationId = "com.maxwai.nclientv3"
+        // Format: MmPPbb + CI run offset so every CI build updates in-place cleanly
         // M: Major, m: minor, P: Patch, b: build
         versionCode =
-            "%d%d%02d%02d".format(majorVersion, minorVersion, patchVersion, buildVersion).toInt()
+            "%d%d%02d%02d".format(majorVersion, minorVersion, patchVersion, buildVersion).toInt() + ciBuildNumber
         multiDexEnabled = true
         versionName = version
         vectorDrawables.useSupportLibrary = true
@@ -205,7 +209,8 @@ abstract class CreateRenamedApk : DefaultTask() {
         if (!suffix.get().contains("_debug")) {
             val releaseFolder =
                 apkFolder.get().asFile.parentFile.parentFile.resolve("release").resolve(newName)
-            newFile.copyTo(releaseFolder)
+            releaseFolder.parentFile?.mkdirs()
+            newFile.copyTo(releaseFolder, overwrite = true)
         }
     }
 }
