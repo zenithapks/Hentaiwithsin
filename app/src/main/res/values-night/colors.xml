@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tint_dark">@android:color/white</color>
+    <color name="tint_light">@android:color/black</color>
+
+    <color name="primaryColorVariant">#7C4DFF</color>
+    <color name="colorAccent">#FF4F7B</color>
+    <color name="colorPrimary">#FF3B6B</color>
+
+    <!-- iOS Liquid Glass Palette (Dark Obsidian) -->
+    <color name="ios_window_bg">#0B0B10</color>
+    <color name="ios_surface">#161622</color>
+    <color name="glass_bg">#CC161622</color>
+    <color name="glass_border">#2BFFFFFF</color>
+    <color name="glass_pill_bg">#CC141420</color>
+</resources>

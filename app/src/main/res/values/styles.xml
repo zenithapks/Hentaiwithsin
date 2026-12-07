@@ -1,0 +1,56 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/primaryColorVariant</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="android:windowBackground">@color/ios_window_bg</item>
+        <item name="android:colorBackground">@color/ios_window_bg</item>
+        <item name="colorSurface">@color/ios_surface</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">#0B0B10</item>
+        <item name="navHeaderGradient">@drawable/side_nav_bar</item>
+        <item name="cardViewStyle">@style/IosGlassCardView</item>
+        <item name="shapeAppearanceSmallComponent">@style/IosShapeSmall</item>
+        <item name="shapeAppearanceMediumComponent">@style/IosShapeMedium</item>
+        <item name="shapeAppearanceLargeComponent">@style/IosShapeLarge</item>
+    </style>
+
+    <style name="IosShapeSmall" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="IosShapeMedium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="IosShapeLarge" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="IosGlassCardView" parent="CardView">
+        <item name="cardBackgroundColor">@color/ios_surface</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">3dp</item>
+    </style>
+
+    <style name="AppTheme.Black" parent="AppTheme">
+        <item name="colorSurface">#0D0D14</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:colorBackground">#000000</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="navHeaderGradient">@drawable/side_nav_bar</item>
+        <item name="colorPrimaryVariant">#000000</item>
+        <item name="cardViewStyle">@style/BlackCardView</item>
+    </style>
+
+    <style name="BlackCardView" parent="CardView">
+        <item name="cardBackgroundColor">#0D0D14</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+</resources>
