@@ -158,7 +158,7 @@ dependencies {
     implementation("androidx.work:work-runtime:2.11.2")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
-    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.biometric:biometric:1.4.0")
     implementation("com.google.android.material:material:1.13.0")
 
 // Other
